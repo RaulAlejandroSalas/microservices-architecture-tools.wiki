@@ -1,6 +1,6 @@
 ## Apache Kafka
 
-Apache Kafka esta escrito en Scala y Java, desarrollado por el equipo de Data Engenniers de Linkedin. Al dia de hoy se hace super importante el procesamiento, analisis y manejo de datos y logs ya sea en tiempo real o de manera tradicional. En este sentido podemos preguntarnos ?Por que Apache Kafka esta jugando un papel importante en el campo de flujos de mensajes?. La clave del diseno de Kafka fue en permitir una plataforma que permitiera el facil escalado, la capacidad de almacenamiento y procesamiento de flujos de datos. A continuacion describo las caracteristicas principales de Apache Kafka.
+Apache Kafka esta escrito en Scala y Java, desarrollado por el equipo de Data Engenniers de Linkedin. Al dia de hoy se hace super importante el procesamiento, analisis y manejo de datos y logs ya sea en tiempo real o de manera tradicional. La clave del diseno de Kafka fue en permitir una plataforma que permitiera el facil escalado, la capacidad de almacenamiento y procesamiento de flujos de datos. A continuacion describo las caracteristicas principales de Apache Kafka.
 
 ### Publish-subscribe durable messaging system
 Apache kafka(AK) es un sistema durable transferencia de mensajes en cortas palabras es un Publish-Subscribe System. Un sistema de mensajes puede enviar mensajes entre procesos, aplicaciones y servidores. En AK debido a su arquitectura, pueden ser definidos Topicos(topics) donde podemos pensar un topico como una categoria. 
@@ -52,4 +52,12 @@ El broker sera encargado de distribuir a cual consumer y a cual particion le toc
 
 ![Consumer-groups](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603463517/apache-kafka/Kafka-Consumer-Groups_ktt3yg.png)
 
+En cada momento un consumidor es agregado o eliminado de un grupo en asuncion a esto el grupo sera rebalanceado. 
+
+Algo importante a tener en cuenta es que nunca los mensajes son enviados a los consumidores(never pushed out to consumers), los consumidores preguntaran por mensajes cuando esten listos para procesarlos.
+
+## Record flow in Apache Kafka
+Hasta ahora se ha estado analizando las responsabilidades de cada parte de in Sistema Kafka, veremos a continuacion un ejemplo en el existe una arquitectura que posee 3 Topicos y 8 particiones par cada uno.
+
+![flow-kafka](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603461261/apache-kafka/apache-kafka_khskyg.png)
  
