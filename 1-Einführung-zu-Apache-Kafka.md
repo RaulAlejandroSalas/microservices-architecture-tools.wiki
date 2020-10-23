@@ -16,8 +16,8 @@ Eine Nachricht (Record) ist ein Array von Bytes (8-Bits), das jedes Objekt in je
 
 ### Hauptteile von Apache Kafka
 
-* Broker: Bearbeitet alle Kundenanfragen (Produzenten, Konsumenten, Metadaten) und pflegt die replizierten Daten innerhalb des Clusters. 
-* Zoowärter: Hält den Status des Systems auf dem neuesten Stand (Broker, Themen, Benutzer).
+* **Broker**: Bearbeitet alle Kundenanfragen (Produzenten, Konsumenten, Metadaten) und pflegt die replizierten Daten innerhalb des Clusters. 
+* **Zoowärter**: Hält den Status des Systems auf dem neuesten Stand (Broker, Themen, Benutzer).
 * **Producer**: Ist der Agent, der die Daten an den Makler sendet.
 * **Verbraucher**: Agent, der Teile der Nachrichten(sätze) des Maklers konsumiert.
 
