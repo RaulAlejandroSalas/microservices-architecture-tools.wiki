@@ -59,5 +59,6 @@ Algo importante a tener en cuenta es que nunca los mensajes son enviados a los c
 ## Record flow in Apache Kafka
 Hasta ahora se ha estado analizando las responsabilidades de cada parte de in Sistema Kafka, veremos a continuacion un ejemplo en el existe una arquitectura que posee 3 Topicos y 8 particiones par cada uno.
 
-![flow-kafka](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603461261/apache-kafka/apache-kafka_khskyg.png)
+![flow-kafka](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603464942/apache-kafka/apache-kafka-partitions_ga2cqh.png)
  
+En el ejemplo anterior se puede apreciar de forma grafica como Kafka ordena los topicos y las particiones dentro del cluster, si un productor publica un mensaje este tendra un offset +1 
