@@ -39,7 +39,7 @@ En kafka, el espejado se implementa a nivel de la partición, normalmente una pa
 
 Cuando un productor publica un nuevo mensaje en un tema de Kafka, el servidor principal añade este mensaje al registro de confirmaciones y aumenta el número de compensación para esta transferencia. 
 
-##Consumers and consumer groups
+## Consumers and consumer groups
 Los consumidores pueden leer los mensajes (registros) a partir de un cierto desfase que ellos mismos determinan, de modo que los consumidores pueden unirse al grupo en cualquier momento.
 
 Hay dos tipos de consumidores en Kafka, los de bajos ingresos y los de altos ingresos.
