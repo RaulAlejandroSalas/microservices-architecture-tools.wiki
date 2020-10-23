@@ -11,15 +11,15 @@ Las aplicaciones se conectarán al sistema AK y podrán transmitir un mensaje (r
 Un mensaje (registro) es una matriz de bytes (8 bits) que cualquier objeto puede almacenar en cualquier formato. En su estructura interna podemos encontrar 4 atributos principales
 * Llave(Key)
 * Valor(Valor) (puede ser en JSON, texto simple o formato avro)
-* Sello de tiempo (opcional)
-* Títulos (opcional)
+* Timestamp (opcional)
+* metadata (opcional)
 
 ### Hauptteile von Apache Kafka
 
-**Broker**: Procesa todas las solicitudes de los clientes (productores, consumidores, metadatos) y mantiene los datos replicados dentro del cluster. 
+* **Broker**: Procesa todas las solicitudes de los clientes (productores, consumidores, metadatos) y mantiene los datos replicados dentro del cluster. 
 * **Zookeeper**: Mantiene actualizado el estado del sistema (corredores, sujetos, usuarios).
-**Productor**: Es el agente que envía los datos al corredor.
-**Consumidor**: Agente que consume partes de los mensajes del corredor.
+* **Productor**: Es el agente que envía los datos al corredor.
+* **Consumidor**: Agente que consume partes de los mensajes del corredor.
 
 #### Kafka Broker
 Un clúster de Kafka consiste en uno o más de los llamados servidores (corredores de Kafka) que funcionan en Kafka. Los productores son procesos que publican noticias en un tema dentro del corredor. Un consumidor descarga las noticias que pertenecen a uno o más temas. Según la documentación de Kafka se recomienda tener por lo menos 3 o 5 instancias de Zookepeer dentro del cluster manteniendo este número impar.
