@@ -23,7 +23,7 @@ Un Mensaje(Record) es un arreglo de bytes(8-bits) que puede almacenar cualquier 
 #### Kafka Broker
 Un cluster Kafka consiste en uno o mas servidores llamados(Kafka brokers) que corren sobre Kafka. Los productores(Producers) son procesos que publican mensajes(Records) en un Topico dentro del Broker. Un consumidor(Consumer) descarga(Pull) los mensajes que perteneces a un o varios Topicos. El manejo de los brokers en el cluster Kafka es tarea de **Zookeeper**, se recomienda segun la documentacion de kafka tener al menos 3 o 5 instancias de Zookepeer dentro del cluster manteniendo asi esta cantidad impar. 
 
-![ApacheKafka](https://viewer.diagrams.net/?highlight=0000ff&edit=_blank&layers=1&nav=1#G10w-pAMqmFq9d2A4L_jKo0V2mmpz_y8Up)
+![ApacheKafka](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603461261/apache-kafka/apache-kafka_khskyg.png)
 #### kafka Topic
 Un Topico es nombre de categoria/feed en la cual los mensajes(Records) son almacenados y publicados. De esta manera se mantiene todo organizado dentro del cluster. Kafka mantiene los mensajes dentro de un Log, dejando al los consumidores la responsabilidad de manejar estos datos("offset"). 
 
