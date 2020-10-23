@@ -1,64 +1,65 @@
 ## Apache Kafka
 
-Apache Kafka esta escrito en Scala y Java, desarrollado por el equipo de Data Engenniers de Linkedin. Al dia de hoy se hace super importante el procesamiento, analisis y manejo de datos y logs ya sea en tiempo real o de manera tradicional. La clave del diseno de Kafka fue en permitir una plataforma que permitiera el facil escalado, la capacidad de almacenamiento y procesamiento de flujos de datos. A continuacion describo las caracteristicas principales de Apache Kafka.
+Apache Kafka ist in Scala und Java geschrieben und wurde von Linkedins Data Engenniers-Team entwickelt. Heutzutage ist es sehr wichtig, Daten und Protokolle in Echtzeit oder auf traditionelle Weise zu verarbeiten, zu analysieren und zu verwalten. Der Schlüssel zu Kafkas Entwurf bestand darin, eine Plattform zu ermöglichen, die eine einfache Skalierung, Speicherung und Verarbeitung von Datenströmen ermöglicht. Im Folgenden beschreibe ich die Hauptmerkmale von Apache Kafka.
 
 ### Publish-subscribe durable messaging system
-Apache kafka(AK) es un sistema durable transferencia de mensajes en cortas palabras es un Publish-Subscribe System. Un sistema de mensajes puede enviar mensajes entre procesos, aplicaciones y servidores. En AK debido a su arquitectura, pueden ser definidos Topicos(topics) donde podemos pensar un topico como una categoria. 
 
-Las Aplicaciones se conectaran al sistema AK y podran transferir un mensaje(Record) dentro de un topico definido. Un mensaje(Record) puede contener un tipo de informacion, ejemplo de esta puede ser el nombre de un evento occurrido en la aplicacion **EVENT_USER_REGISTED** por poner un ejemplo. Aqui otra aplicacion podria connectarse al sistema AK y procesar los mensajes(Records) enviados al topico definido. Algo muy importante a tener en cuenta aqui es que los datos enviados pueden ser almacenados en AK dado un periodo de tiempo.
+Apache kafka(AK) ist ein dauerhaftes Kurznachrichten-Übertragungssystem und ist ein Publish-Subscribe-System. Ein Nachrichtensystem kann Nachrichten zwischen Prozessen, Anwendungen und Servern senden. In der AK können aufgrund ihrer Architektur Themen definiert werden, bei denen ein Thema als Kategorie gedacht werden kann. 
 
-Un Mensaje(Record) es un arreglo de bytes(8-bits) que puede almacenar cualquier objeto en cualquier formato. En su estructura interna podemos encontrar 4 atributos principales
-* Key
-* Value(puede ser en formato JSON , texto plano o Avro)
-* Timestamp(Opcional)
-* Headers(Opcional)
+Die Anwendungen werden sich mit dem AK-System verbinden und in der Lage sein, eine Nachricht (Record) innerhalb eines definierten Themas zu übertragen. Eine Record-Meldung kann eine Art von Informationen enthalten, beispielsweise den Namen eines Ereignisses, das in der Anwendung **EVENT_USER_REGISTED** aufgetreten ist. Hier könnte sich eine andere Anwendung mit dem AK-System verbinden und die an das definierte Thema gesendeten Nachrichten (Records) verarbeiten. Dabei ist es sehr wichtig zu beachten, dass die gesendeten Daten mit einer gewissen Zeitspanne in der AK gespeichert werden können.
 
-### Partes Principales de Apache Kafka
+Eine Nachricht (Record) ist ein Array von Bytes (8-Bits), das jedes Objekt in jedem Format speichern kann. In seiner internen Struktur können wir 4 Hauptattribute finden
+* Taste(Key)
+* Wert(Value) (kann im JSON-, Nur-Text- oder Avro-Format sein)
+* Zeitstempel(Timestamp) (optional)
+* Überschriften (fakultativ)
 
-* **Broker**: Maneja todas las peticiones de los clientes(productores, consumidores, metadatos) y mantiende los datos replicados en el interior del sistema(cluster). 
-* **Zookeeper**: Mantiene actualizado el estado del sistema(brokers, topics, users).
-* **Productor**: Es el agente que envia los datos al broker.
-* **Consumidor**: Agente que consume trozos de los mensajes(records) desde el broker.
+### Hauptteile von Apache Kafka
+
+* Broker: Bearbeitet alle Kundenanfragen (Produzenten, Konsumenten, Metadaten) und pflegt die replizierten Daten innerhalb des Clusters. 
+* Zoowärter: Hält den Status des Systems auf dem neuesten Stand (Broker, Themen, Benutzer).
+* **Producer**: Ist der Agent, der die Daten an den Makler sendet.
+* **Verbraucher**: Agent, der Teile der Nachrichten(sätze) des Maklers konsumiert.
 
 #### Kafka Broker
-Un cluster Kafka consiste en uno o mas servidores llamados(Kafka brokers) que corren sobre Kafka. Los productores(Producers) son procesos que publican mensajes(Records) en un Topico dentro del Broker. Un consumidor(Consumer) descarga(Pull) los mensajes que perteneces a un o varios Topicos. El manejo de los brokers en el cluster Kafka es tarea de **Zookeeper**, se recomienda segun la documentacion de kafka tener al menos 3 o 5 instancias de Zookepeer dentro del cluster manteniendo asi esta cantidad impar. 
+Ein Kafka-Cluster besteht aus einem oder mehreren sogenannten Servern (Kafka-Broker), die auf Kafka laufen. Produzenten sind Prozesse, die Nachrichten in einem Thema innerhalb des Brokers veröffentlichen. Ein Verbraucher lädt die Nachrichten herunter, die zu einem oder mehreren Themen gehören. Die Verwaltung der Makler im Kafka-Cluster ist die Aufgabe des **Zookeepers**, es wird laut der Dokumentation von Kafka empfohlen, mindestens 3 oder 5 Instanzen von Zookepeer innerhalb des Clusters zu haben, die diese ungerade Zahl pflegen. 
 
 ![ApacheKafka](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603461261/apache-kafka/apache-kafka_khskyg.png)
 #### kafka Topic
-Un Topico es nombre de categoria/feed en la cual los mensajes(Records) son almacenados y publicados. De esta manera se mantiene todo organizado dentro del cluster. Kafka mantiene los mensajes dentro de un Log, dejando al los consumidores la responsabilidad de manejar estos datos("offset"). 
+Ein Topic ist der Name der Kategorie/des Feeds, in der die Nachrichten (Records) gespeichert und veröffentlicht werden. Auf diese Weise bleibt alles innerhalb des Clusters organisiert. Kafka führt die Nachrichten in einem Logbuch und überlässt den Verbrauchern die Verantwortung für den Umgang mit diesen Daten ("Offset"). 
 
 ##### Kafka topic partition
-Los topicos en Kafka son divididos en un numero de particiones, los cuales contienen mensajes(records) en una secuencia immutable. Cada mensaje dentro de una particion es asignado e identificado con un unico identificador("offset"), dando asi la posibilidad de tener multiple particiones para Logs. Todo esto permite que multiple consumidores lean desde el mismo topico en paralelo. 
+Die Themen in Kafka sind in eine Reihe von Partitionen unterteilt, die Nachrichten (Datensätze) in einer unveränderlichen Reihenfolge enthalten. Jede Nachricht innerhalb einer Partition wird mit einer eindeutigen Kennung ("Offset") versehen und identifiziert, wodurch die Möglichkeit besteht, mehrere Partitionen für Protokolle zu haben. Dies ermöglicht es mehreren Verbrauchern, parallel aus demselben Thema zu lesen. 
 
-**Las particiones permiten que los Topicos sean paralelizados y sus datos sean divididos entre multiples brokers dentro del cluser**
+**Partitionen ermöglichen die Parallelisierung von Themen und die Aufteilung ihrer Daten auf mehrere Broker innerhalb des Clusters
 
 
-En kafka las replicas son implementadas a nivel de particion, casi siempre una particion tiene al menos una replica lo que significa de que estas particiones contienen mensajes que son replicados en el cluster. Para lograr una alta disponibilidad de los datos cada particion(replica) posee un servidor que actua como lider, garantizando asi de que si este servidor lider falla uno de los otros actuara en este momento como lider y no habra perdida de datos en obsoluto.
+In kafka wird die Spiegelung auf Partitionsebene implementiert, normalerweise hat eine Partition mindestens einen Spiegel, was bedeutet, dass diese Partitionen Nachrichten enthalten, die im Cluster gespiegelt werden. Um eine hohe Verfügbarkeit der Daten zu erreichen, verfügt jede Partition (Spiegelung) über einen Server, der als Leader fungiert und garantiert, dass beim Ausfall dieses Leader-Servers einer der anderen zu diesem Zeitpunkt als Leader fungiert und kein Datenverlust behindert wird.
 
-Cuando un Productor publica un nuevo mensaje en un topico Kafka el servidor lider inserta este mensaje en el commit log e incrementa el numero de offset para este commit. 
+Wenn ein Produzent eine neue Nachricht in einem Kafka-Thema veröffentlicht, fügt der Lead-Server diese Nachricht in das Commit-Log ein und erhöht die Offset-Nummer für diese Übertragung. 
 
 ##Consumers and consumer groups
-Los consumidores pueden leer los mensajes(Records) desde un offset especifico el que ellos decidan, permitiendo que los consumidores se unan al cluster en cualquier momento.
+Die Verbraucher können die Botschaften (Aufzeichnungen) von einem bestimmten, von ihnen festgelegten Offset aus lesen, so dass die Verbraucher jederzeit dem Cluster beitreten können.
 
 
-En kafka exiten dos tipos de consumidores, los consumidores de bajo nivel y los consumidores de alto nivel.
+In Kafka gibt es zwei Arten von Verbrauchern, nämlich Verbraucher mit niedrigem und Verbraucher mit hohem Einkommen.
 
 ### Low-Level consumers
-Los consumidores Low-level pueden leer los mensajes desde una posicion fija ya sea al pricipio o al final de la particion. Pero aqui es dificil garantizar que los mensajes solo se lean una vez por eso el equipo de Kafka desarrollo los High-Level consumers.
+Low-Level-Verbraucher können Nachrichten von einer festen Position entweder am Anfang oder am Ende der Partition lesen. Aber hier ist es schwierig zu garantieren, dass die Botschaften nur einmal gelesen werden, also entwickelte das Kafka-Team die High-Level-Verbraucher.
 
 ### High-Level consumers
-Este nivel es mas conocido como Grupo de consumidores(Consumer Group) consiste en uno o mas consumidores los cuales pertenecen a un grupo. El grupo es identificado por un id de la forma "group.id". Asi es como tener un grupo de chat donde se pueden agregar mas personas a el. 
-El broker sera encargado de distribuir a cual consumer y a cual particion le toca leer, ademas mantiene una traza cual offset de grupo es para cada particion. 
+Diese Ebene ist besser bekannt als eine Verbrauchergruppe und besteht aus einem oder mehreren Verbrauchern, die einer Gruppe angehören. Die Gruppe wird durch eine Kennung in der Form "group.id" identifiziert. Auf diese Weise haben Sie eine Chatgruppe, der Sie weitere Personen hinzufügen können. 
+Der Makler wird dafür verantwortlich sein, zu verteilen, welcher Verbraucher und welche Partition zu lesen ist, und er wird verfolgen, welcher Gruppenversatz für jede Partition gilt. 
 
 ![Consumer-groups](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603463517/apache-kafka/Kafka-Consumer-Groups_ktt3yg.png)
 
-En cada momento un consumidor es agregado o eliminado de un grupo en asuncion a esto el grupo sera rebalanceado. 
+Jedes Mal, wenn ein Verbraucher zu einer Gruppe hinzugefügt oder aus einer Gruppe entfernt wird, in der Annahme, dass die Gruppe wieder ins Gleichgewicht gebracht wird. 
 
-Algo importante a tener en cuenta es que nunca los mensajes son enviados a los consumidores(never pushed out to consumers), los consumidores preguntaran por mensajes cuando esten listos para procesarlos.
+Eine wichtige Sache, die man im Auge behalten sollte, ist, dass Botschaften niemals an die Verbraucher hinausgeschoben werden, sondern dass die Verbraucher nach Botschaften fragen werden, wenn sie bereit sind, sie zu verarbeiten.
 
 ## Record flow in Apache Kafka
-Hasta ahora se ha estado analizando las responsabilidades de cada parte de in Sistema Kafka, veremos a continuacion un ejemplo en el existe una arquitectura que posee 3 Topicos y 8 particiones par cada uno.
+Bisher haben wir die Zuständigkeiten der einzelnen Teile des Kafka-Systems analysiert. Im Folgenden sehen wir ein Beispiel, in dem es eine Architektur mit 3 Themen und 8 Partitionen für jedes Thema gibt.
 
 ![flow-kafka](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603464942/apache-kafka/apache-kafka-partitions_ga2cqh.png)
  
-En el ejemplo anterior se puede apreciar de forma grafica como Kafka ordena los topicos y las particiones dentro del cluster, si un productor publica un mensaje este tendra un offset garantizando que cuando se publique un nuevo mensaje este posea el offet = offet +1 
+Im vorherigen Beispiel können Sie grafisch sehen, wie Kafka die Themen und Partitionen innerhalb des Clusters anordnet. Wenn ein Produzent eine Nachricht veröffentlicht, hat er einen Offset, der sicherstellt, dass bei der Veröffentlichung einer neuen Nachricht der Offset = Offset +1.
