@@ -4,62 +4,62 @@ Apache Kafka ist in Scala und Java geschrieben und wurde von Linkedins Data Enge
 
 ### Publish-subscribe durable messaging system
 
-Apache kafka(AK) ist ein dauerhaftes Kurznachrichten-Übertragungssystem und ist ein Publish-Subscribe-System. Ein Nachrichtensystem kann Nachrichten zwischen Prozessen, Anwendungen und Servern senden. In der AK können aufgrund ihrer Architektur Themen definiert werden, bei denen ein Thema als Kategorie gedacht werden kann. 
+Un tema es el nombre de la categoría/alimentación en la que se almacenan y publican las noticias (registros). De esta manera, todo permanece organizado dentro del cúmulo. Kafka guarda los mensajes en un cuaderno de bitácora y deja la responsabilidad del manejo de estos datos ("offset") a los consumidores.
 
-Die Anwendungen werden sich mit dem AK-System verbinden und in der Lage sein, eine Nachricht (Record) innerhalb eines definierten Themas zu übertragen. Eine Record-Meldung kann eine Art von Informationen enthalten, beispielsweise den Namen eines Ereignisses, das in der Anwendung **EVENT_USER_REGISTED** aufgetreten ist. Hier könnte sich eine andere Anwendung mit dem AK-System verbinden und die an das definierte Thema gesendeten Nachrichten (Records) verarbeiten. Dabei ist es sehr wichtig zu beachten, dass die gesendeten Daten mit einer gewissen Zeitspanne in der AK gespeichert werden können.
+Las aplicaciones se conectarán al sistema AK y podrán transmitir un mensaje (registro) dentro de un tema definido. Un mensaje de registro puede contener algún tipo de información, por ejemplo el nombre de un evento que haya ocurrido en la aplicación **EVENT_USER_REGISTED**. Aquí otra aplicación podría conectarse al sistema AK y procesar los mensajes (registros) enviados al tema definido. Es muy importante señalar que los datos enviados pueden ser almacenados en el AK con un cierto período de tiempo.
 
-Eine Nachricht (Record) ist ein Array von Bytes (8-Bits), das jedes Objekt in jedem Format speichern kann. In seiner internen Struktur können wir 4 Hauptattribute finden
-* Taste(Key)
-* Wert(Value) (kann im JSON-, Nur-Text- oder Avro-Format sein)
-* Zeitstempel(Timestamp) (optional)
-* Überschriften (fakultativ)
+Un mensaje (registro) es una matriz de bytes (8 bits) que cualquier objeto puede almacenar en cualquier formato. En su estructura interna podemos encontrar 4 atributos principales
+* Llave(Key)
+* Valor(Valor) (puede ser en JSON, texto simple o formato avro)
+* Sello de tiempo (opcional)
+* Títulos (opcional)
 
 ### Hauptteile von Apache Kafka
 
-* **Broker**: Bearbeitet alle Kundenanfragen (Produzenten, Konsumenten, Metadaten) und pflegt die replizierten Daten innerhalb des Clusters. 
-* **Zoowärter**: Hält den Status des Systems auf dem neuesten Stand (Broker, Themen, Benutzer).
-* **Producer**: Ist der Agent, der die Daten an den Makler sendet.
-* **Verbraucher**: Agent, der Teile der Nachrichten(sätze) des Maklers konsumiert.
+**Broker**: Procesa todas las solicitudes de los clientes (productores, consumidores, metadatos) y mantiene los datos replicados dentro del cluster. 
+* **Zookeeper**: Mantiene actualizado el estado del sistema (corredores, sujetos, usuarios).
+**Productor**: Es el agente que envía los datos al corredor.
+**Consumidor**: Agente que consume partes de los mensajes del corredor.
 
 #### Kafka Broker
-Ein Kafka-Cluster besteht aus einem oder mehreren sogenannten Servern (Kafka-Broker), die auf Kafka laufen. Produzenten sind Prozesse, die Nachrichten in einem Thema innerhalb des Brokers veröffentlichen. Ein Verbraucher lädt die Nachrichten herunter, die zu einem oder mehreren Themen gehören. Die Verwaltung der Makler im Kafka-Cluster ist die Aufgabe des **Zookeepers**, es wird laut der Dokumentation von Kafka empfohlen, mindestens 3 oder 5 Instanzen von Zookepeer innerhalb des Clusters zu haben, die diese ungerade Zahl pflegen. 
+Un clúster de Kafka consiste en uno o más de los llamados servidores (corredores de Kafka) que funcionan en Kafka. Los productores son procesos que publican noticias en un tema dentro del corredor. Un consumidor descarga las noticias que pertenecen a uno o más temas. Según la documentación de Kafka se recomienda tener por lo menos 3 o 5 instancias de Zookepeer dentro del cluster manteniendo este número impar.
 
 ![ApacheKafka](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603461261/apache-kafka/apache-kafka_khskyg.png)
+
 #### kafka Topic
-Ein Topic ist der Name der Kategorie/des Feeds, in der die Nachrichten (Records) gespeichert und veröffentlicht werden. Auf diese Weise bleibt alles innerhalb des Clusters organisiert. Kafka führt die Nachrichten in einem Logbuch und überlässt den Verbrauchern die Verantwortung für den Umgang mit diesen Daten ("Offset"). 
+Un tema es el nombre de la categoría/alimentación en la que se almacenan y publican las noticias (registros). De esta manera, todo permanece organizado dentro del cúmulo. Kafka guarda los mensajes en un cuaderno de bitácora y deja la responsabilidad del manejo de estos datos ("offset") a los consumidores.
 
 ##### Kafka topic partition
-Die Themen in Kafka sind in eine Reihe von Partitionen unterteilt, die Nachrichten (Datensätze) in einer unveränderlichen Reihenfolge enthalten. Jede Nachricht innerhalb einer Partition wird mit einer eindeutigen Kennung ("Offset") versehen und identifiziert, wodurch die Möglichkeit besteht, mehrere Partitionen für Protokolle zu haben. Dies ermöglicht es mehreren Verbrauchern, parallel aus demselben Thema zu lesen. 
+Los temas de Kafka se dividen en una serie de particiones que contienen mensajes (registros) en un orden inalterable. Cada mensaje dentro de una partición recibe un identificador único ("offset") y se identifica, lo que hace posible tener múltiples particiones para los protocolos. Esto permite que varios consumidores lean del mismo tema en paralelo. 
 
-**Partitionen ermöglichen die Parallelisierung von Themen und die Aufteilung ihrer Daten auf mehrere Broker innerhalb des Clusters
+**Las particiones permiten la paralelización de los temas y la distribución de sus datos a varios intermediarios dentro del grupo**
 
 
-In kafka wird die Spiegelung auf Partitionsebene implementiert, normalerweise hat eine Partition mindestens einen Spiegel, was bedeutet, dass diese Partitionen Nachrichten enthalten, die im Cluster gespiegelt werden. Um eine hohe Verfügbarkeit der Daten zu erreichen, verfügt jede Partition (Spiegelung) über einen Server, der als Leader fungiert und garantiert, dass beim Ausfall dieses Leader-Servers einer der anderen zu diesem Zeitpunkt als Leader fungiert und kein Datenverlust behindert wird.
+En kafka, el espejado se implementa a nivel de la partición, normalmente una partición tiene al menos un espejo, lo que significa que estas particiones contienen mensajes que son espejados en el cluster. Para lograr una alta disponibilidad de datos, cada partición (espejo) tiene un servidor que actúa como líder y garantiza que si este servidor líder falla, uno de los otros actuará como líder en ese momento y no se impedirá la pérdida de datos.
 
-Wenn ein Produzent eine neue Nachricht in einem Kafka-Thema veröffentlicht, fügt der Lead-Server diese Nachricht in das Commit-Log ein und erhöht die Offset-Nummer für diese Übertragung. 
+Cuando un productor publica un nuevo mensaje en un tema de Kafka, el servidor principal añade este mensaje al registro de confirmaciones y aumenta el número de compensación para esta transferencia. 
 
 ##Consumers and consumer groups
-Die Verbraucher können die Botschaften (Aufzeichnungen) von einem bestimmten, von ihnen festgelegten Offset aus lesen, so dass die Verbraucher jederzeit dem Cluster beitreten können.
+Los consumidores pueden leer los mensajes (registros) a partir de un cierto desfase que ellos mismos determinan, de modo que los consumidores pueden unirse al grupo en cualquier momento.
 
-
-In Kafka gibt es zwei Arten von Verbrauchern, nämlich Verbraucher mit niedrigem und Verbraucher mit hohem Einkommen.
+Hay dos tipos de consumidores en Kafka, los de bajos ingresos y los de altos ingresos.
 
 ### Low-Level consumers
-Low-Level-Verbraucher können Nachrichten von einer festen Position entweder am Anfang oder am Ende der Partition lesen. Aber hier ist es schwierig zu garantieren, dass die Botschaften nur einmal gelesen werden, also entwickelte das Kafka-Team die High-Level-Verbraucher.
+Los consumidores de bajo nivel pueden leer los mensajes desde una posición fija, ya sea al principio o al final de la partición. Pero aquí es difícil garantizar que los mensajes se lean sólo una vez, por lo que el equipo de Kafka desarrolló el consumidor de alto nivel.
 
 ### High-Level consumers
-Diese Ebene ist besser bekannt als eine Verbrauchergruppe und besteht aus einem oder mehreren Verbrauchern, die einer Gruppe angehören. Die Gruppe wird durch eine Kennung in der Form "group.id" identifiziert. Auf diese Weise haben Sie eine Chatgruppe, der Sie weitere Personen hinzufügen können. 
-Der Makler wird dafür verantwortlich sein, zu verteilen, welcher Verbraucher und welche Partition zu lesen ist, und er wird verfolgen, welcher Gruppenversatz für jede Partition gilt. 
+Este nivel es más conocido como grupo de consumidores y consiste en uno o más consumidores pertenecientes a un grupo. El grupo se identifica mediante un identificador en la forma "group.id". De esta manera tienes un grupo de chat al que puedes añadir otras personas. 
+El corredor se encargará de distribuir qué consumidor y qué partición leer y llevará un registro de la compensación de grupo para cada partición. 
 
 ![Consumer-groups](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603463517/apache-kafka/Kafka-Consumer-Groups_ktt3yg.png)
 
-Jedes Mal, wenn ein Verbraucher zu einer Gruppe hinzugefügt oder aus einer Gruppe entfernt wird, in der Annahme, dass die Gruppe wieder ins Gleichgewicht gebracht wird. 
+Cada vez que se añade o se quita un consumidor de un grupo, suponiendo que el grupo se reequilibre. 
 
-Eine wichtige Sache, die man im Auge behalten sollte, ist, dass Botschaften niemals an die Verbraucher hinausgeschoben werden, sondern dass die Verbraucher nach Botschaften fragen werden, wenn sie bereit sind, sie zu verarbeiten.
+Una cosa importante que hay que tener en cuenta es que los mensajes nunca se postergan para los consumidores, sino que éstos los pedirán cuando estén listos para procesarlos.
 
 ## Record flow in Apache Kafka
-Bisher haben wir die Zuständigkeiten der einzelnen Teile des Kafka-Systems analysiert. Im Folgenden sehen wir ein Beispiel, in dem es eine Architektur mit 3 Themen und 8 Partitionen für jedes Thema gibt.
+Hasta ahora hemos analizado las responsabilidades de las partes individuales del sistema Kafka. A continuación vemos un ejemplo donde hay una arquitectura con 3 temas y 8 particiones para cada tema.
 
 ![flow-kafka](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603464942/apache-kafka/apache-kafka-partitions_ga2cqh.png)
  
-Im vorherigen Beispiel können Sie grafisch sehen, wie Kafka die Themen und Partitionen innerhalb des Clusters anordnet. Wenn ein Produzent eine Nachricht veröffentlicht, hat er einen Offset, der sicherstellt, dass bei der Veröffentlichung einer neuen Nachricht der Offset = Offset +1.
+En el ejemplo anterior se puede ver gráficamente cómo Kafka organiza los temas y las particiones dentro del cluster. Cuando un productor publica una noticia, tiene un offset que asegura que cuando se publica una nueva noticia, el offset = offset +1.
