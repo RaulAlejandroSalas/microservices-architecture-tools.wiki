@@ -9,7 +9,7 @@ Las Aplicaciones se conectaran al sistema AK y podran transferir un mensaje(Reco
 
 Un Mensaje(Record) es un arreglo de bytes(8-bits) que puede almacenar cualquier objeto en cualquier formato. En su estructura interna podemos encontrar 4 atributos principales
 * Key
-* Value(puede ser en formato JSON o texto plano)
+* Value(puede ser en formato JSON , texto plano o Avro)
 * Timestamp(Opcional)
 * Headers(Opcional)
 
@@ -33,11 +33,23 @@ Los topicos en Kafka son divididos en un numero de particiones, los cuales conti
 **Las particiones permiten que los Topicos sean paralelizados y sus datos sean divididos entre multiples brokers dentro del cluser**
 
 
+En kafka las replicas son implementadas a nivel de particion, casi siempre una particion tiene al menos una replica lo que significa de que estas particiones contienen mensajes que son replicados en el cluster. Para lograr una alta disponibilidad de los datos cada particion(replica) posee un servidor que actua como lider, garantizando asi de que si este servidor lider falla uno de los otros actuara en este momento como lider y no habra perdida de datos en obsoluto.
+
+Cuando un Productor publica un nuevo mensaje en un topico Kafka el servidor lider inserta este mensaje en el commit log e incrementa el numero de offset para este commit. 
+
+##Consumers and consumer groups
+Los consumidores pueden leer los mensajes(Records) desde un offset especifico el que ellos decidan, permitiendo que los consumidores se unan al cluster en cualquier momento.
 
 
+En kafka exiten dos tipos de consumidores, los consumidores de bajo nivel y los consumidores de alto nivel.
 
+### Low-Level consumers
+Los consumidores Low-level pueden leer los mensajes desde una posicion fija ya sea al pricipio o al final de la particion. Pero aqui es dificil garantizar que los mensajes solo se lean una vez por eso el equipo de Kafka desarrollo los High-Level consumers.
 
-#Image
+### High-Level consumers
+Este nivel es mas conocido como Grupo de consumidores(Consumer Group) consiste en uno o mas consumidores los cuales pertenecen a un grupo. El grupo es identificado por un id de la forma "group.id". Asi es como tener un grupo de chat donde se pueden agregar mas personas a el. 
+El broker sera encargado de distribuir a cual consumer y a cual particion le toca leer, ademas mantiene una traza cual offset de grupo es para cada particion. 
 
+![Consumer-groups](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603463517/apache-kafka/Kafka-Consumer-Groups_ktt3yg.png)
 
  
