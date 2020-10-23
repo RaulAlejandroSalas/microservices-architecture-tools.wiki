@@ -1,10 +1,10 @@
 ## Apache Kafka
 
-Apache Kafka ist in Scala und Java geschrieben und wurde von Linkedins Data Engenniers-Team entwickelt. Heutzutage ist es sehr wichtig, Daten und Protokolle in Echtzeit oder auf traditionelle Weise zu verarbeiten, zu analysieren und zu verwalten. Der Schlüssel zu Kafkas Entwurf bestand darin, eine Plattform zu ermöglichen, die eine einfache Skalierung, Speicherung und Verarbeitung von Datenströmen ermöglicht. Im Folgenden beschreibe ich die Hauptmerkmale von Apache Kafka.
+Apache Kafka está escrito en Scala y Java y fue desarrollado por el equipo de ingenieros de datos de Linkedin. Hoy en día es muy importante procesar, analizar y gestionar los datos y registros en tiempo real o de la forma tradicional. La clave del diseño de Kafka fue proporcionar una plataforma que permitiera un fácil escalado, almacenamiento y procesamiento de los flujos de datos. A continuación describo las principales características del Apache Kafka.
 
 ### Publish-subscribe durable messaging system
 
-Un tema es el nombre de la categoría/alimentación en la que se almacenan y publican las noticias (registros). De esta manera, todo permanece organizado dentro del cúmulo. Kafka guarda los mensajes en un cuaderno de bitácora y deja la responsabilidad del manejo de estos datos ("offset") a los consumidores.
+Un tema es el nombre de la categoría/feed en la que se almacenan y publican las noticias (registros). De esta manera, todo permanece organizado dentro del cúmulo. Kafka guarda los mensajes en un cuaderno de bitácora y deja la responsabilidad del manejo de estos datos ("offset") a los consumidores.
 
 Las aplicaciones se conectarán al sistema AK y podrán transmitir un mensaje (registro) dentro de un tema definido. Un mensaje de registro puede contener algún tipo de información, por ejemplo el nombre de un evento que haya ocurrido en la aplicación **EVENT_USER_REGISTED**. Aquí otra aplicación podría conectarse al sistema AK y procesar los mensajes (registros) enviados al tema definido. Es muy importante señalar que los datos enviados pueden ser almacenados en el AK con un cierto período de tiempo.
 
