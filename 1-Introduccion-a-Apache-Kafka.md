@@ -61,4 +61,4 @@ Hasta ahora se ha estado analizando las responsabilidades de cada parte de in Si
 
 ![flow-kafka](https://res.cloudinary.com/dbuagdmyn/image/upload/v1603464942/apache-kafka/apache-kafka-partitions_ga2cqh.png)
  
-En el ejemplo anterior se puede apreciar de forma grafica como Kafka ordena los topicos y las particiones dentro del cluster, si un productor publica un mensaje este tendra un offset +1 
+En el ejemplo anterior se puede apreciar de forma grafica como Kafka ordena los topicos y las particiones dentro del cluster, si un productor publica un mensaje este tendra un offset garantizando que cuando se publique un nuevo mensaje este posea el offet = offet +1 
